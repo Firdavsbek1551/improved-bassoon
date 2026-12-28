@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><title>NOVA</title>
+<meta name="claude:search" content="A playable stylised 3D open-world prototype. Walk a sunlit seaside city in third or first person, sit in cafés, meet residents, fill a discovery journal, and cross a bridge to an optional elemental combat trial with an AI companion. Anime-styled characters, day and night, Uzbek and English.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="world"></div>
+<div id="fade"></div>
+<div id="labels" aria-hidden="true"></div>
+
+<section id="load"><h1 class="logo"></h1><p id="loadText"></p><div class="track"><i id="loadBar"></i></div></section>
+
+<section id="title" hidden>
+  <div class="brand"><h1 class="logo"></h1><p data-t="tag"></p></div>
+  <nav><button class="primary" id="bPlay" data-t="solo"></button><button id="bOnline" data-t="online" disabled></button><button id="bSet0" data-t="settings"></button><button id="bLang"></button></nav>
+</section>
+
+<section id="create" hidden>
+  <form id="cf" autocomplete="off">
+    <h2 data-t="create"></h2>
+    <label for="nm" data-t="name"></label><input id="nm" maxlength="16" spellcheck="false">
+    <h3 data-t="body"></h3><div class="seg" id="cBody"></div>
+    <h3 data-t="hair"></h3><div class="sw" id="cHair"></div>
+    <h3 data-t="outfit"></h3><div class="sw" id="cOutfit"></div>
+    <h3 data-t="eyes"></h3><div class="sw" id="cEyes"></div>
+    <div class="row"><button type="button" id="bBack" data-t="back"></button><button class="primary" type="submit" data-t="enter"></button></div>
+  </form>
+</section>
+
+<section id="hud" hidden>
+  <div id="place"><b id="region"></b><span id="zone"></span><span id="clock"></span></div>
+  <div id="net"></div>
+  <div id="tools"><button id="tCam"></button><button id="tJournal"></button><button id="tMenu"></button></div>
+  <div id="boss" hidden><div><b data-t="boss"></b><i id="bossState"></i></div><div class="bar"><i id="bossHp"></i></div><div class="bar thin"><i id="bossPoise"></i></div></div>
+  <div id="cross"></div><div id="lockon"></div>
+  <button id="prompt" hidden><kbd>F</kbd><span></span></button>
+  <div id="vitals"><div class="bar hp"><i id="hp"></i></div><div class="bar st"><i id="st"></i></div><span id="hpn"></span></div>
+  <div id="skills"></div>
+  <div id="mate"></div>
+  <div id="toast" role="status"></div>
+  <div id="talk" hidden><b></b><p></p><button data-t="next"></button></div>
+  <div id="down" hidden><h2 data-t="down"></h2><p data-t="downHelp"></p><div class="bar"><i id="revBar"></i></div><button class="primary" id="bResp" data-t="respawn"></button></div>
+  <div id="stick"><i></i></div><div id="tbtn"></div>
+  <div id="help"></div><div id="fpsv"></div>
+</section>
+
+<section id="panel" hidden><div class="sheet"><header><h2></h2><button id="pClose" aria-label="×"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div id="pBody"></div></div></section>
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>
